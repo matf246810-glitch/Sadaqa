@@ -354,7 +354,7 @@
       border: 1.5px solid var(--border-color);
       border-radius: 14px;
       padding: 12px 16px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .img-container {
@@ -706,7 +706,214 @@
       font-family: monospace;
       font-size: 0.82rem;
       flex-shrink: 0;
-    }<!-- ================= 5. المصحف الشريف وفهرس القرآن والتفسير ================= -->
+    }
+  </style>
+</head>
+<body onclick="closePopupsOnClickOutside(event)">
+
+  <div class="container-main">
+
+    <div class="install-banner" id="pwaInstallBanner">
+      <span style="font-size: 0.88rem; font-weight: 700; color: var(--primary-color);">📱 ثبّت موقع سَكينة كتطبيق على جهازك</span>
+      <button type="button" class="install-btn" id="pwaInstallBtn">تثبيت التطبيق</button>
+    </div>
+
+    <!-- ================= 1. الصدقة الجارية ================= -->
+    <div class="card active-view" id="viewCharity">
+      <div class="top-nav">
+        <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn"><i class="fa-solid fa-moon"></i> الوضع الداكن</button>
+        <div class="top-nav-right-group">
+          <button class="palette-toggle-btn" onclick="togglePalette(event)">🎨 الألوان</button>
+          <button class="menu-toggle-btn" onclick="toggleMenu(event)"><i class="fa-solid fa-bars"></i> القوائم</button>
+        </div>
+      </div>
+
+      <div class="special-wish-frame">
+        <div class="special-wish-badge"><i class="fa-solid fa-heart"></i> أثر باقٍ</div>
+        <div>«رَبْمَا لَا تَسْتَطِيعُ أَنْ تُعِيدَ مَنْ نُحِب، وَلَكِنْ تَسْتَطِيعُ أَنْ تْتْرُكَ أَثَرًا مِنَ الخَيْرِ يَصِلُ إِلَيْهِ بِإِذْنِ اللَّه»</div>
+      </div>
+
+      <div class="quran-ayah">
+        <span class="ayah-keep-together">﴿ كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ ۗ</span> وَإِنَّمَا تُوَفَّوْنَ أُجُورَكُمْ <span class="ayah-keep-together">يَوْمَ الْقِيَامَةِ ﴾</span><br>
+        <span style="font-size: 0.98rem; display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-color); color: var(--secondary-color);"><span class="ayah-keep-together">﴿ رَبَّنَا اغْفِرْ لَنَا</span> وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا <span class="ayah-keep-together">بِالْإِيمَانِ ﴾</span></span>
+      </div>
+
+      <div class="img-container">
+        <img id="deceasedMainImg" src="deceased.jpg" alt="صورة الفقيد">
+      </div>
+
+      <div class="text-frame-box">
+        <h1>صدقة جارية<br>لروح المرحوم بإذن الله / أحمد عبد الحسيب عباس</h1>
+      </div>
+
+      <div class="share-site-bar">
+        <button type="button" class="share-site-btn" onclick="shareAndCopySiteLink()">
+          <i class="fa-solid fa-share-nodes"></i> مشاركة ونسخ رابط الموقع
+        </button>
+      </div>
+
+      <div class="time-passed-box" id="deathCounter">جاري احتساب المدة بدقة...</div>
+
+      <div class="duaa-section">
+        <h3>من أدعية السنة للميت (يُرجى الدعاء له)</h3>
+        <div class="duaa-item">
+          <div>"اللهم اغفر له وارحمه، وعافه واعف عنه، وأكرم نزله، ووسع مدخله."</div>
+          <div class="duaa-actions-row">
+            <button type="button" class="duaa-action-btn" onclick="shareDuaaStory('اللهم اغفر له وارحمه، وعافه واعف عنه، وأكرم نزله، ووسع مدخله.')"><i class="fa-solid fa-image"></i> مشاركة ستوري</button>
+            <button type="button" class="duaa-action-btn" onclick="copyDuaaText('اللهم اغفر له وارحمه، وعافه واعف عنه، وأكرم نزله، ووسع مدخله.')"><i class="fa-solid fa-copy"></i> نسخ الدعاء</button>
+          </div>
+        </div>
+        <div class="duaa-item">
+          <div>"اللهم أبدله داراً خيراً من داره، وأهلاً خيراً من أهله، وأدخله الجنة بغير حساب."</div>
+          <div class="duaa-actions-row">
+            <button type="button" class="duaa-action-btn" onclick="shareDuaaStory('اللهم أبدله داراً خيراً من داره، وأهلاً خيراً من أهله، وأدخله الجنة بغير حساب.')"><i class="fa-solid fa-image"></i> مشاركة ستوري</button>
+            <button type="button" class="duaa-action-btn" onclick="copyDuaaText('اللهم أبدله داراً خيراً من داره، وأهلاً خيراً من أهله، وأدخله الجنة بغير حساب.')"><i class="fa-solid fa-copy"></i> نسخ الدعاء</button>
+          </div>
+        </div>
+        <div class="duaa-item">
+          <div>"اللهم اجعل قبره روضة من رياض الجنة، ولا تجعله حفرة من حفر النار."</div>
+          <div class="duaa-actions-row">
+            <button type="button" class="duaa-action-btn" onclick="shareDuaaStory('اللهم اجعل قبره روضة من رياض الجنة، ولا تجعله حفرة من حفر النار.')"><i class="fa-solid fa-image"></i> مشاركة ستوري</button>
+            <button type="button" class="duaa-action-btn" onclick="copyDuaaText('اللهم اجعل قبره روضة من رياض الجنة، ولا تجعله حفرة من حفر النار.')"><i class="fa-solid fa-copy"></i> نسخ الدعاء</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="fatiha-section">
+        <div class="fatiha-prompt-box">اضغط لقراءة سورة الفاتحة لروح الفقيد</div><br>
+        <button class="fatiha-btn" onclick="showFatiha()">قَرَأْتُ الْفَاتِحَة 🤍</button>
+        <div class="fatiha-display" id="fatihaBox">
+          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿1﴾<br>
+          الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿2﴾ الرَّحْمَٰنِ الرَّحِيمِ ﴿3﴾<br>
+          مَالِكِ يَوْمِ الدِّينِ ﴿4﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿5﴾<br>
+          اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ﴿6﴾<br>
+          صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿7﴾
+        </div>
+      </div>
+
+      <div class="footer">نسألكم الدعاء له وقراءة الفاتحة</div>
+    </div>
+
+    <!-- ================= 2. مواقيت الصلاة ================= -->
+    <div class="card" id="viewPrayers">
+      <div class="top-nav">
+        <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn2"><i class="fa-solid fa-moon"></i> الوضع الداكن</button>
+        <div class="top-nav-right-group">
+          <button class="palette-toggle-btn" onclick="togglePalette(event)">🎨 الألوان</button>
+          <button class="menu-toggle-btn" onclick="toggleMenu(event)"><i class="fa-solid fa-bars"></i> القوائم</button>
+        </div>
+      </div>
+      <h2 class="section-title"><i class="fa-solid fa-clock"></i> مواقيت الصلاة اليوم</h2>
+
+      <div class="prayer-toolbar">
+        <div id="location-text" style="color: var(--light-text); font-size: 0.88rem; font-weight: 700;"></div>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <span id="dailyPraySummaryBadge" style="font-size: 0.8rem; font-weight: 700; color: var(--primary-color); background: var(--quran-bg); padding: 4px 10px; border-radius: 50px;">صلوات اليوم: ٠ / ٥</span>
+          <select id="prayerCitySelect" class="city-select" onchange="changePrayerCity(this.value)">
+            <option value="Damietta">دمياط الجديدة</option>
+            <option value="Cairo">القاهرة</option>
+            <option value="Alexandria">الإسكندرية</option>
+            <option value="Mansoura">المنصورة</option>
+            <option value="Giza">الجيزة</option>
+            <option value="Tanta">طنطا</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="prayer-grid" id="prayer-grid"></div>
+    </div>
+
+    <!-- ================= 3. المناسبات ================= -->
+    <div class="card" id="viewCountdown">
+      <div class="top-nav">
+        <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn3"><i class="fa-solid fa-moon"></i> الوضع الداكن</button>
+        <div class="top-nav-right-group">
+          <button class="palette-toggle-btn" onclick="togglePalette(event)">🎨 الألوان</button>
+          <button class="menu-toggle-btn" onclick="toggleMenu(event)"><i class="fa-solid fa-bars"></i> القوائم</button>
+        </div>
+      </div>
+      <h2 class="section-title"><i class="fa-solid fa-calendar-days"></i> كم متبقي على المناسبات</h2>
+      <div class="countdown-grid">
+        <div class="countdown-card"><h3>شهر رمضان المبارك</h3><div class="countdown-timer" id="cd-ramadan">جاري الحساب...</div></div>
+        <div class="countdown-card"><h3>عيد الفطر المبارك</h3><div class="countdown-timer" id="cd-fitr">جاري الحساب...</div></div>
+        <div class="countdown-card"><h3>وقفة عرفة</h3><div class="countdown-timer" id="cd-arafat">جاري الحساب...</div></div>
+        <div class="countdown-card"><h3>عيد الأضحى المبارك</h3><div class="countdown-timer" id="cd-adha">جاري الحساب...</div></div>
+      </div>
+    </div>
+
+    <!-- ================= 4. السبحة بالخرز والعداد ================= -->
+    <div class="card" id="viewSebha">
+      <div class="top-nav">
+        <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn4"><i class="fa-solid fa-moon"></i> الوضع الداكن</button>
+        <div class="top-nav-right-group">
+          <button class="palette-toggle-btn" onclick="togglePalette(event)">🎨 الألوان</button>
+          <button class="menu-toggle-btn" onclick="toggleMenu(event)"><i class="fa-solid fa-bars"></i> القوائم</button>
+        </div>
+      </div>
+      <h2 class="section-title"><i class="fa-solid fa-ring"></i> السبحة الإلكترونية</h2>
+
+      <div class="sebha-stage">
+        <div class="beaded-misbaha-wrap" onclick="incrementSebha()" style="cursor: pointer;" title="اضغط على السبحة للتسبيح">
+          <svg class="misbaha-svg" viewBox="0 0 260 270" aria-hidden="true">
+            <defs>
+              <radialGradient id="beadGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#f5d77f"/>
+                <stop offset="55%" stop-color="#c29b38"/>
+                <stop offset="100%" stop-color="#6b4e16"/>
+              </radialGradient>
+              <radialGradient id="activeBeadGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#6ee7b7"/>
+                <stop offset="60%" stop-color="#2b5342"/>
+                <stop offset="100%" stop-color="#142920"/>
+              </radialGradient>
+            </defs>
+            <circle cx="130" cy="112" r="88" fill="none" stroke="#8c6d2e" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <path d="M123 198 L137 198 L134 218 L126 218 Z" fill="url(#beadGrad)" stroke="#5c4212" stroke-width="1"/>
+            <circle cx="130" cy="222" r="5" fill="#c29b38"/>
+            <path d="M130 227 L118 262 M130 227 L124 264 M130 227 L130 265 M130 227 L136 264 M130 227 L142 262" stroke="#c29b38" stroke-width="2.4" stroke-linecap="round"/>
+            <g id="misbahaBeadsGroup"></g>
+          </svg>
+          <div class="misbaha-center-badge">
+            <div class="misbaha-round-tag" id="misbahaRoundInfo">الدورة ١ • خرزة ٠/٣٣</div>
+          </div>
+        </div>
+
+        <div class="tally-counter-body">
+          <select id="zekr-select" class="azkar-selector" onchange="changeZekr()">
+            <option value="سبحان الله وبحمده سبحان الله العظيم">سبحان الله وبحمده سبحان الله العظيم</option>
+            <option value="استغفر الله العظيم">استغفر الله العظيم</option>
+            <option value="الحمد لله">الحمد لله</option>
+            <option value="الله أكبر">الله أكبر</option>
+            <option value="لا إله إلا الله">لا إله إلا الله</option>
+            <option value="لا حول ولا قوة إلا بالله">لا حول ولا قوة إلا بالله</option>
+            <option value="اللهم صل وسلم علي سيدنا محمد">اللهم صل وسلم علي سيدنا محمد</option>
+            <option value="لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو علي كل شيء قدير">لا إله إلا الله وحده لا شريك له... القدير</option>
+          </select>
+
+          <div class="tally-screen" id="tallyScreen">
+            <div class="tally-zekr-title" id="active-zekr-label">سبحان الله وبحمده سبحان الله العظيم</div>
+            <div class="tally-number" id="sebha-count">0</div>
+          </div>
+
+          <div class="tally-buttons-row">
+            <button class="tally-small-btn" id="sebhaResetBtn" onclick="resetSebha()" title="تصفير"><i class="fa-solid fa-rotate-right"></i></button>
+            <button class="tally-big-btn" onclick="incrementSebha()">
+              <i class="fa-solid fa-fingerprint" style="font-size: 1.4rem; margin-bottom: 4px;"></i>
+              <span>سبح</span>
+            </button>
+            <button class="tally-small-btn" onclick="toggleLight()" title="إضاءة"><i class="fa-solid fa-lightbulb"></i></button>
+          </div>
+        </div>
+
+        <div class="sebha-breakdown-box">
+          <div class="sebha-breakdown-header">
+            <span><i class="fa-solid fa-list-check"></i> تسبيحات كل ذكر</span>
+            <span id="sebhaTotalSummary">الإجمالي: ٠</span>
+          </div>
+          <div class="sebha-breakdown-list" id="sebhaBreakdownList"></div>
+        </div>
+      </div>
+    </div><!-- ================= 5. المصحف الشريف وفهرس القرآن والتفسير ================= -->
     <div class="card" id="viewQuran">
       <div class="top-nav">
         <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn5"><i class="fa-solid fa-moon"></i> الوضع الداكن</button>
