@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html data-version="Update 8 - Services Main Menu" dir="rtl" lang="ar">
+<html data-version="Update 11 - Dynamic Share URL and QR Fix" dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -1700,10 +1700,10 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 <h3><i class="fa-solid fa-qrcode"></i> بطاقة QR للصدقة الجارية</h3>
 <p>لروح المرحوم بإذن الله / أحمد عبدالحسيب عباس — مناسبة للطباعة أو اللصق في المساجد</p>
 <div class="qr-img-frame">
-<img alt="QR Code Sadaqa2" id="qrCodeImage" src=""/>
+<img alt="QR Code" id="qrCodeImage" src=""/>
 </div>
 <div class="site-share-row">
-<a class="share-link-btn" download="Sadaqa2-Ahmed-Abdelhasib-Abbas-QR.png" id="qrDownloadBtn" style="text-decoration:none;"><i class="fa-solid fa-download"></i> تحميل البطاقة</a>
+<button class="share-link-btn" id="qrDownloadBtn" onclick="downloadQrImage()" type="button"><i class="fa-solid fa-download"></i> تحميل البطاقة</button>
 <button class="qr-card-btn" onclick="closeQrCardModal()" type="button">إغلاق</button>
 </div>
 </div>
@@ -2347,7 +2347,26 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 </div>
 <div class="salawat-toast" id="salawatToast"></div><script>
     const DECEASED_NAME = "أحمد عبدالحسيب عباس";
-    const SITE_SHARE_URL = "https://matf246810-glitch.github.io/Sadaqa2/";
+    const SITE_SHARE_URL = "https://matf246810-glitch.github.io/Sadaqa/";
+
+    // Resolve the public URL from the page currently being viewed. This keeps each
+    // GitHub Pages deployment independent and prevents both sites sharing one URL.
+    function getSiteShareUrl() {
+      try {
+        if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+          const current = new URL(window.location.href);
+          current.search = "";
+          current.hash = "";
+          if (current.pathname.endsWith("/index.html")) {
+            current.pathname = current.pathname.slice(0, -"index.html".length);
+          } else if (!current.pathname.endsWith("/")) {
+            current.pathname += "/";
+          }
+          return current.href;
+        }
+      } catch (e) {}
+      return SITE_SHARE_URL;
+    }
     const deathDate = new Date("2023-11-17T00:00:00");
 
     // 1. شاشة الترحيب الهادئة
@@ -2360,25 +2379,111 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     }
     setTimeout(dismissWelcomeSplash, 3000);
 
-    // 2. مشاركة ونسخ الرابط + بطاقة QR للمساجد
-    function shareAndCopySiteLink() {
-      const shareText = `صدقة جارية لروح المرحوم بإذن الله / ${DECEASED_NAME}\n${SITE_SHARE_URL}`;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(SITE_SHARE_URL).catch(() => {});
+    // 2. مشاركة ونسخ الرابط + بطاقة QR للمساجد (Update 11)
+    async function copyTextFallback(text) {
+      const field = document.createElement("textarea");
+      field.value = text;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.left = "-9999px";
+      field.style.top = "0";
+      document.body.appendChild(field);
+      field.focus();
+      field.select();
+      field.setSelectionRange(0, field.value.length);
+      let copied = false;
+      try { copied = document.execCommand("copy"); } catch (e) {}
+      field.remove();
+      return copied;
+    }
+
+    async function shareAndCopySiteLink() {
+      const siteUrl = getSiteShareUrl();
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(siteUrl);
+          copied = true;
+        }
+      } catch (e) {}
+      if (!copied) copied = await copyTextFallback(siteUrl);
+
+      if (!copied) {
+        window.prompt("انسخ رابط الموقع من هنا:", siteUrl);
+        showToast("الرابط جاهز للنسخ");
+        return;
       }
+      showToast("تم نسخ رابط الموقع الصحيح بنجاح");
+
       if (navigator.share) {
-        navigator.share({ title: `صدقة جارية - ${DECEASED_NAME}`, text: shareText, url: SITE_SHARE_URL }).catch(() => {});
+        try {
+          await navigator.share({
+            title: `صدقة جارية - ${DECEASED_NAME}`,
+            text: `صدقة جارية لروح المرحوم بإذن الله / ${DECEASED_NAME}`,
+            url: siteUrl
+          });
+        } catch (e) { /* إغلاق نافذة المشاركة لا يلغي نجاح النسخ */ }
       }
-      showToast("تم نسخ رابط الصدقة الجارية وجاهز للمشاركة");
+    }
+
+    function getQrImageUrl() {
+      const siteUrl = getSiteShareUrl();
+      return "https://api.qrserver.com/v1/create-qr-code/?format=png&size=600x600&margin=12&data=" + encodeURIComponent(siteUrl);
     }
 
     function openQrCardModal() {
-      const qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=" + encodeURIComponent(SITE_SHARE_URL);
       const img = document.getElementById("qrCodeImage");
-      const dl = document.getElementById("qrDownloadBtn");
-      if (img) img.src = qrUrl;
-      if (dl) dl.href = qrUrl;
-      document.getElementById("qrModalBackdrop").classList.add("open");
+      if (img) {
+        img.alt = `QR Code - ${DECEASED_NAME}`;
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = "https://quickchart.io/qr?size=600&margin=2&text=" + encodeURIComponent(getSiteShareUrl());
+        };
+        img.src = getQrImageUrl();
+      }
+      const modal = document.getElementById("qrModalBackdrop");
+      if (modal) modal.classList.add("open");
+    }
+
+    async function downloadQrImage() {
+      const button = document.getElementById("qrDownloadBtn");
+      const siteUrl = getSiteShareUrl();
+      const sources = [getQrImageUrl(), "https://quickchart.io/qr?size=600&margin=2&text=" + encodeURIComponent(siteUrl)];
+      if (button) { button.style.pointerEvents = "none"; button.style.opacity = ".7"; }
+      try {
+        let imageBlob = null;
+        for (const source of sources) {
+          try {
+            const response = await fetch(source, { mode: "cors", cache: "no-store" });
+            if (!response.ok) throw new Error("QR image request failed");
+            const candidate = await response.blob();
+            if (!candidate.type.startsWith("image/")) throw new Error("Invalid QR image");
+            imageBlob = candidate;
+            break;
+          } catch (e) {}
+        }
+        if (!imageBlob) throw new Error("تعذر تحميل صورة QR");
+        const objectUrl = URL.createObjectURL(imageBlob);
+        const link = document.createElement("a");
+        link.href = objectUrl;
+        link.download = "Sadaqa-Ahmed-Abdelhasib-Abbas-QR.png";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(objectUrl), 2000);
+        showToast("تم تحميل صورة QR بنجاح");
+      } catch (error) {
+        // فتح الصورة مباشرة كحل بديل إذا منع المتصفح تنزيلها عبر fetch.
+        const imageUrl = getQrImageUrl();
+        const fallback = document.createElement("a");
+        fallback.href = imageUrl;
+        fallback.target = "_blank";
+        fallback.rel = "noopener";
+        fallback.click();
+        showToast("تم فتح صورة QR؛ يمكنك حفظها من الصورة");
+      } finally {
+        if (button) { button.style.pointerEvents = ""; button.style.opacity = ""; }
+      }
     }
 
     function closeQrCardModal() {
@@ -2531,7 +2636,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
       ctx.fillText("لا تنسوه من صالح دعائكم", 540, 1690);
       ctx.fillStyle = "#cbd5e1";
       ctx.font = "28px 'Cairo', sans-serif";
-      ctx.fillText(SITE_SHARE_URL, 540, 1755);
+      ctx.fillText(getSiteShareUrl(), 540, 1755);
 
       canvas.toBlob(async (blob) => {
         if (!blob) return;
